@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div id="book-detail">Loading...</div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const bookId = {{ book_id|default('null') }};
+    const detailEl = document.getElementById('book-detail');
+
+    function renderBook(b) {
+      detailEl.innerHTML = `
+        <div class="book-detail-grid">
+          <img class="book-detail-cover" src="${b.cover_image||'/static/images/logo.svg'}" alt="">
+          <div>
+            <h2>${b.title}</h2>
+            <p class="muted">${b.author} • ${b.publication_year || ''}</p>
+            <p>${b.description || ''}</p>
+            <p><strong>Category:</strong> ${b.category ? b.category.name : '—'}</p>
+            <p><strong>Available:</strong> ${b.is_available ? 'Yes' : 'No'}</p>
+            <div class="card-actions">
+              <button id="borrow-btn" class="btn" ${b.is_available ? '' : 'disabled'}>Request Borrow</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('borrow-btn')?.addEventListener('click', async () => {
+        try {
+          const token = localStorage.getItem('access_token');
+          if (!token) return alert('Please login to request borrow.');
+          const res = await fetch('/api/borrow/request', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({book_id: b.id})
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Failed');
+          alert('Borrow request submitted.');
+        } catch (e) {
+          alert(e.message || 'Failed to request borrow');
+        }
+      });
+    }
+
+    // fetch book details
+    fetch(`/api/books/${bookId}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.id) {
+          renderBook(data);
+        } else {
+          detailEl.innerHTML = '<p class="muted">Book not found.</p>';
+        }
+      })
+      .catch(err => {
+        detailEl.innerHTML = '<p class="muted">Failed to load book.</p>';
+        console.error(err);
+      });
+  });
+</script>
+{% endblock %}

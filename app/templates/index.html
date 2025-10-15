@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Welcome to Library Management</h1>
+  <p>Search, borrow and manage library books easily.</p>
+
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('frontend.books_page') }}">Browse Books</a>
+    <a class="btn btn-outline" href="{{ url_for('frontend.register_page') }}">Create Account</a>
+  </div>
+</section>
+{% endblock %}

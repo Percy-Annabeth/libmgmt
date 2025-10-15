@@ -1,0 +1,51 @@
+# Script to generate sample users Excel file
+import pandas as pd
+
+# Sample users data
+users_data = [
+    {
+        'Email': 'john.doe@example.com',
+        'Username': 'johndoe',
+        'Full_Name': 'John Doe',
+        'Phone': '1234567890',
+        'Address': '123 Main St, City, State',
+        'Role': 'user'
+    },
+    {
+        'Email': 'jane.smith@example.com',
+        'Username': 'janesmith',
+        'Full_Name': 'Jane Smith',
+        'Phone': '9876543210',
+        'Address': '456 Oak Ave, City, State',
+        'Role': 'user'
+    },
+    {
+        'Email': 'bob.johnson@example.com',
+        'Username': 'bobjohnson',
+        'Full_Name': 'Bob Johnson',
+        'Phone': '5551234567',
+        'Address': '789 Pine Rd, City, State',
+        'Role': 'user'
+    },
+    {
+        'Email': 'alice.williams@example.com',
+        'Username': 'alicew',
+        'Full_Name': 'Alice Williams',
+        'Phone': '5559876543',
+        'Address': '321 Elm St, City, State',
+        'Role': 'user'
+    },
+    {
+        'Email': 'charlie.brown@example.com',
+        'Username': 'charlieb',
+        'Full_Name': 'Charlie Brown',
+        'Phone': '5555555555',
+        'Address': '654 Maple Dr, City, State',
+        'Role': 'user'
+    }
+]
+
+# Create DataFrame and save to Excel
+df = pd.DataFrame(users_data)
+df.to_excel('users_sample.xlsx', index=False)
+print("Sample users Excel file created: users_sample.xlsx")

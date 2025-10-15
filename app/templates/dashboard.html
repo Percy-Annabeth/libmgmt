@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Dashboard</h2>
+  <div id="dashboard-stats" class="grid-stats">
+    <div class="stat">Loading...</div>
+  </div>
+
+  <h3>Your Borrowed Books</h3>
+  <div id="my-borrows"></div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+      document.getElementById('dashboard-stats').innerHTML = '<p class="muted">Login to see your dashboard.</p>';
+      return;
+    }
+
+    fetch('/api/dashboard/user', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+    .then(r => r.json())
+    .then(data => {
+      const statsEl = document.getElementById('dashboard-stats');
+      statsEl.innerHTML = `
+        <div class="stat"><strong>${data.total_books || 0}</strong><div class="muted">Total Books</div></div>
+        <div class="stat"><strong>${data.borrowed_count || 0}</strong><div class="muted">Borrowed</div></div>
+        <div class="stat"><strong>${data.due_soon || 0}</strong><div class="muted">Due soon</div></div>
+      `;
+    })
+    .catch(e => {
+      document.getElementById('dashboard-stats').innerHTML = '<p class="muted">Failed to load dashboard.</p>';
+    });
+
+    // load user's borrows
+    fetch('/api/borrow/my-borrows', {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+    .then(r => r.json())
+    .then(data => {
+      const el = document.getElementById('my-borrows');
+      const records = data.records || [];
+      if (records.length === 0) el.innerHTML = '<p class="muted">No borrows found.</p>';
+      else {
+        el.innerHTML = records.map(rec => `
+          <div class="borrow-row card">
+            <div><strong>${rec.book.title}</strong> <span class="muted">by ${rec.book.author}</span></div>
+            <div>Status: ${rec.status}</div>
+          </div>
+        `).join('');
+      }
+    })
+    .catch(e => {
+      document.getElementById('my-borrows').innerHTML = '<p class="muted">Failed to load borrows.</p>';
+    });
+  });
+</script>
+{% endblock %}

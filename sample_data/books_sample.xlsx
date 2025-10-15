@@ -1,0 +1,111 @@
+# Script to generate sample books Excel file
+import pandas as pd
+from openpyxl import Workbook
+
+books_data = [
+    {
+        'ISBN': '978-0-7475-3269-9',
+        'Title': 'Harry Potter and the Philosopher\'s Stone',
+        'Author': 'J.K. Rowling',
+        'Publisher': 'Bloomsbury',
+        'Year': 1997,
+        'Category': 'Fantasy',
+        'Total_Copies': 5,
+        'Description': 'First book in the Harry Potter series'
+    },
+    {
+        'ISBN': '978-0-06-112008-4',
+        'Title': 'To Kill a Mockingbird',
+        'Author': 'Harper Lee',
+        'Publisher': 'J.B. Lippincott & Co.',
+        'Year': 1960,
+        'Category': 'Fiction',
+        'Total_Copies': 3,
+        'Description': 'Classic American novel about racial injustice'
+    },
+    {
+        'ISBN': '978-0-452-28423-4',
+        'Title': '1984',
+        'Author': 'George Orwell',
+        'Publisher': 'Secker & Warburg',
+        'Year': 1949,
+        'Category': 'Science Fiction',
+        'Total_Copies': 4,
+        'Description': 'Dystopian social science fiction novel'
+    },
+    {
+        'ISBN': '978-0-7432-7356-5',
+        'Title': 'The Great Gatsby',
+        'Author': 'F. Scott Fitzgerald',
+        'Publisher': 'Charles Scribner\'s Sons',
+        'Year': 1925,
+        'Category': 'Fiction',
+        'Total_Copies': 3,
+        'Description': 'Novel about the American Dream in the Jazz Age'
+    },
+    {
+        'ISBN': '978-0-316-76948-0',
+        'Title': 'The Catcher in the Rye',
+        'Author': 'J.D. Salinger',
+        'Publisher': 'Little, Brown and Company',
+        'Year': 1951,
+        'Category': 'Fiction',
+        'Total_Copies': 2,
+        'Description': 'Story about teenage rebellion and alienation'
+    },
+    {
+        'ISBN': '978-0-14-017739-8',
+        'Title': 'Pride and Prejudice',
+        'Author': 'Jane Austen',
+        'Publisher': 'T. Egerton',
+        'Year': 1813,
+        'Category': 'Romance',
+        'Total_Copies': 4,
+        'Description': 'Classic romance novel'
+    },
+    {
+        'ISBN': '978-0-679-78003-0',
+        'Title': 'The Hobbit',
+        'Author': 'J.R.R. Tolkien',
+        'Publisher': 'George Allen & Unwin',
+        'Year': 1937,
+        'Category': 'Fantasy',
+        'Total_Copies': 5,
+        'Description': 'Fantasy novel and prelude to The Lord of the Rings'
+    },
+    {
+        'ISBN': '978-0-14-303943-3',
+        'Title': 'The Alchemist',
+        'Author': 'Paulo Coelho',
+        'Publisher': 'HarperTorch',
+        'Year': 1988,
+        'Category': 'Fiction',
+        'Total_Copies': 3,
+        'Description': 'Philosophical novel about following your dreams'
+    },
+    {
+        'ISBN': '978-0-553-21311-7',
+        'Title': 'A Brief History of Time',
+        'Author': 'Stephen Hawking',
+        'Publisher': 'Bantam Dell Publishing Group',
+        'Year': 1988,
+        'Category': 'Science',
+        'Total_Copies': 2,
+        'Description': 'Popular science book on cosmology'
+    },
+    {
+        'ISBN': '978-0-345-39180-3',
+        'Title': 'Dune',
+        'Author': 'Frank Herbert',
+        'Publisher': 'Chilton Books',
+        'Year': 1965,
+        'Category': 'Science Fiction',
+        'Total_Copies': 4,
+        'Description': 'Science fiction novel set on the desert planet Arrakis'
+    }
+]
+
+# Create DataFrame and save to Excel
+df = pd.DataFrame(books_data)
+df.to_excel('books_sample.xlsx', index=False)
+print("Sample books Excel file created: books_sample.xlsx")

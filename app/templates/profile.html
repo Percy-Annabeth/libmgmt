@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Profile</h2>
+  <div id="profile-area">Loading...</div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+      document.getElementById('profile-area').innerHTML = '<p class="muted">Login to view profile.</p>';
+      return;
+    }
+
+    fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` } })
+      .then(r => r.json())
+      .then(data => {
+        const u = data.user || {};
+        document.getElementById('profile-area').innerHTML = `
+          <p><strong>${u.full_name || u.username}</strong></p>
+          <p>Email: ${u.email}</p>
+          <p>Role: ${u.role || 'user'}</p>
+        `;
+      })
+      .catch(e => {
+        document.getElementById('profile-area').innerHTML = '<p class="muted">Failed to load profile.</p>';
+      });
+  });
+</script>
+{% endblock %}

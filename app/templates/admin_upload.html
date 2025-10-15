@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Admin - Upload Excel</h2>
+  <form id="upload-form">
+    <label>Select file (.xlsx)
+      <input type="file" id="upload-file" name="file" accept=".xlsx,.xls" required>
+    </label>
+    <div class="form-actions">
+      <button class="btn" type="submit">Upload Books</button>
+    </div>
+  </form>
+  <div id="upload-result" class="muted"></div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('access_token');
+      if (!token) return alert('Please login as admin.');
+      const fileInput = document.getElementById('upload-file');
+      if (!fileInput.files[0]) return alert('Select a file.');
+      const fd = new FormData();
+      fd.append('file', fileInput.files[0]);
+      try {
+        const res = await fetch('/api/admin/upload/books', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: fd
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Upload failed.');
+        document.getElementById('upload-result').innerText = 'Upload successful.';
+      } catch (err) {
+        document.getElementById('upload-result').innerText = 'Error: ' + (err.message || '');
+      }
+    });
+  });
+</script>
+{% endblock %}
